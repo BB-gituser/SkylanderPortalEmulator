@@ -1,7 +1,8 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-void app_task();
 
 
-#endif
+
+
+#endif // MAIN_H

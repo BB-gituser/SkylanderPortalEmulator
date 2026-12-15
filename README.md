@@ -10,8 +10,11 @@
 
 ```
 SD
+├── sys
+│   └── logs
+│       └── *.log
 ├── Skylanders
-│   └── **/*.bin
+│   └── **/<binfiles>
 └── pictures
     ├── air.bmp
     ├── dark.bmp
@@ -19,7 +22,7 @@ SD
     ├── fire.bmp
     ├── kaos.bmp
     ├── life.bmp
-    ├── light.bmp
+    ├── light.bmp>
     ├── magic.bmp
     ├── none.bmp
     ├── tech.bmp
@@ -27,7 +30,7 @@ SD
     └── water.bmp
 ```
 
-> **note** : in `**/*.bin` you can have folder whit bin files inside
+> **note** : in `**/<binfiles>` you can have folder whit bin files inside
 > **note** : copy the content of sd_template into your sd card
 
 
@@ -89,6 +92,7 @@ Build the project using CMake and Make
 ![Connection Diagram](https://raw.githubusercontent.com/BB-gituser/SkylanderPortalEmulator/refs/heads/main/images/create_board.png)
 
 ### LCD TFT
+
 - SCK     : GP14 (pin 19)
 - SDA     : GP15 (Pin 20)
 - A0      : GP10 (Pin 14)
@@ -125,7 +129,7 @@ Build the project using CMake and Make
 ## IN PROGRESS
 
 - documentation page
-- swap force support
+- native swap force support
 
 ## ROADMAP / IDEAS
 
@@ -144,7 +148,7 @@ Build the project using CMake and Make
 
 ## Known Issues
 
-- GUI bugs on refresh
+
 
 ## CHANGELOGS
 
@@ -154,6 +158,10 @@ Build the project using CMake and Make
 - **V1.0**
   - load bin files
   - unload bin files
+- **V2.0.0** *(beta)*
+  - multi threading
+  - new file manager system
+  - log system
 
 ## RESSOURCES
 

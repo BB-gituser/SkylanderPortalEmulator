@@ -11,7 +11,6 @@
 
 .vscode/
 
-
 build/
 pico_sdk_import.cmake
 *.swp
@@ -19,3 +18,8 @@ pico_sdk_import.cmake
 notes.md
 
 tests/
+
+sources-old/
+includes-old/
+
+.clang-format

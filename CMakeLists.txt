@@ -1,8 +1,8 @@
 # ==============================================================================
 # Project Name : SkylandersEmul
 # Author       : BB-gituser
-# Description: Firmware for Raspberry Pi Pico to emulate Skylanders hardware.
-# Version      : 0.1.0
+# Description  : Firmware for Raspberry Pi Pico to emulate Skylanders hardware.
+# Version      : 2.0.0 Beta
 # ==============================================================================
 
 
@@ -27,24 +27,53 @@ foreach(opt IN LISTS TFT_OPTIONS)
     add_compile_definitions(${opt})
 endforeach()
 
-
 # -- Main Application --
 
 # List of all sources
 add_executable(${PROJECT_NAME}
-    sources/main.c
-    sources/hw_config.c
-    sources/display.c
-    sources/usb_descriptors.c
-    sources/sd.c
-    sources/usb.c
-    sources/menu.c
-    sources/joystick.c
-    sources/utils.c
-    sources/skylanders.c
-    sources/documentation.c
+	# main
+	sources/main.c
+
+	# app
+	sources/app/app.c
+	sources/app/menu.c
+
+	# inputs
+	sources/inputs/joystick.c
+
+	# portal_system
+	sources/portal_system/slots_manager.c
+	sources/portal_system/utils.c
+
+	# sd_card
+	sources/sd_card/explorer.c
+	sources/sd_card/hw_config.c
+	sources/sd_card/setup.c
+
+	# ui
+	sources/ui/display.c
+
+	# usb
+	sources/usb/usb_descriptors.c
+	sources/usb/usb_manager.c
+	sources/usb/usb.c
+	
+	#utils
+	sources/utils/queue.c
+	sources/utils/stack.c
+	sources/utils/log.c
+	sources/utils/utils.c
+	sources/utils/system.c
+
+	#db
+	sources/db/db_skylanders.c
 )
 
+# -- Add includes dir
+target_include_directories(${PROJECT_NAME}
+	PRIVATE
+		includes
+)
 
 # -- External librairies --
 add_subdirectory(pico-st7735)
@@ -52,13 +81,18 @@ add_subdirectory(no-OS-FatFS-SD-SPI-RPi-Pico/FatFs_SPI fatfs_spi_build)
 
 # -- Link Librairies --
 target_link_libraries(${PROJECT_NAME}
-    pico_stdlib
-    hardware_spi
-    st7735
-    FatFs_SPI
-    hardware_adc
-    tinyusb_device
-    tinyusb_board
+	pico_stdlib
+	pico_rand
+	hardware_spi
+	st7735
+	FatFs_SPI
+	hardware_adc
+	tinyusb_device
+	pico_multicore
+	pico_async_context_base
+	pico_async_context_threadsafe_background
+	tinyusb_board
+	hardware_watchdog
 )
 
 # -- Output --
