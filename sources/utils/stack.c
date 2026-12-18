@@ -32,7 +32,7 @@ void destroy_stack(stack *s) {
 	free(s);
 }
 
-int enstack(stack *s, const void *item) {
+int stackPush(stack *s, const void *item) {
 	if (!s || !item || (s->nb_items == s->stack_size))
 		return -1;
 	char *items = s->items;
@@ -41,7 +41,7 @@ int enstack(stack *s, const void *item) {
 	return 0;
 }
 
-void *unstack(stack *s) {
+void *stackPop(stack *s) {
 	if (!s || (s->nb_items == 0))
 		return NULL;
 

@@ -1,8 +1,9 @@
 # SkylanderPortalEmulator
-
-> This project is a fork of [KAOS](https://github.com/NicoAICP/KAOS) by [NicoAICP](https://github.com/NicoAICP).
+![ProjectLogo](https://raw.githubusercontent.com/BB-gituser/SkylanderPortalEmulator/refs/heads/main/images/logo.png)
 
 <hr>
+
+> This project is a fork of [KAOS](https://github.com/NicoAICP/KAOS) by [NicoAICP](https://github.com/NicoAICP).
 
 ## SETUP
 
