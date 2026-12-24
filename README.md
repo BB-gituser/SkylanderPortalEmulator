@@ -1,9 +1,12 @@
 # SkylanderPortalEmulator
 ![ProjectLogo](https://raw.githubusercontent.com/BB-gituser/SkylanderPortalEmulator/refs/heads/main/images/logo.png)
 
+> **NOTE** <br> **v1.5** is in active development
+
 <hr>
 
-> This project is a fork of [KAOS](https://github.com/NicoAICP/KAOS) by [NicoAICP](https://github.com/NicoAICP).
+> This project is inspired by [KAOS](https://github.com/NicoAICP/KAOS), created by [NicoAICP](https://github.com/NicoAICP).
+
 
 ## SETUP
 
@@ -69,7 +72,6 @@ export PICO_SDK_PATH=~/pico-sdk
 Next, copy the configuration and import files into your project workspace
 
 ```sh
-cp ./includes/tusb_config.h $PICO_SDK_PATH/lib/tinyusb/src/tusb_config.h
 # copy pico_sdk_import.cmake
 cp $PICO_SDK_PATH/external/pico_sdk_import.cmake .
 ```
@@ -159,7 +161,7 @@ Build the project using CMake and Make
 - **V1.0**
   - load bin files
   - unload bin files
-- **V2.0.0** *(beta)*
+- **V1.5** *(beta)*
   - multi threading
   - new file manager system
   - log system
